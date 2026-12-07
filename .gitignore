@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+*.local
+brand-source/video-raw
+
+# Client brand guide (third-party document, not needed to build)
+*.pdf
+!brand-source/Codec-Pro-Family-CC-BY-NCLicensepdf.pdf

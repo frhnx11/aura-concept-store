@@ -1,0 +1,52 @@
+/* AURA brand tokens — palette sampled from the brand guide swatches (deck labels were placeholders). */
+@font-face {
+  font-family: 'Codec Pro';
+  src: url('../assets/fonts/CodecPro-Regular.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Codec Pro';
+  src: url('../assets/fonts/CodecPro-Italic.woff') format('woff');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette */
+  --forest: #29583d;
+  --pine: #1b3125;
+  --sage: #728a7d;
+  --ink: #151f26;
+  --slate: #2e3a44;
+  --mist: #eff2f5;
+  --logo-green: #007755; /* used only inside the two-tone logo artwork */
+  --white: #ffffff;
+
+  /* Semantic roles */
+  --bg: var(--mist);
+  --bg-alt: var(--white);
+  --fg: var(--ink);
+  --fg-muted: color-mix(in srgb, var(--ink) 62%, transparent);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --accent: var(--forest);
+  --on-dark: var(--mist);
+  --dark: var(--ink);
+
+  /* Type */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-ui: 'Codec Pro', 'Helvetica Neue', Arial, sans-serif;
+  --text-scale: 1;
+  --tracking-ui: 0.02em;
+  --leading: 1.55;
+
+  /* Layout */
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  --header-h: 4.25rem;
+  --radius: 0px;
+  --ease: cubic-bezier(0.65, 0.05, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s;
+}

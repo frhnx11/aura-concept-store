@@ -1,0 +1,61 @@
+.page-shop { padding-top: calc(var(--header-h) + 2.5rem); }
+.shop-head { display: grid; gap: 1.25rem; padding-bottom: 1.5rem; }
+.shop-title { line-height: 0.88; }
+.shop-cats { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.shop-cat { font-size: 0.85rem; padding: 0.35rem 0; position: relative; color: var(--fg-muted); transition: color 0.3s; }
+.shop-cat sup { font-size: 0.6rem; margin-left: 0.25rem; }
+.shop-cat::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+.shop-cat:hover, .shop-cat.is-active { color: var(--ink); }
+.shop-cat.is-active::after { transform: scaleX(1); }
+
+.shop-toolbar {
+  position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 1.5rem;
+  padding-block: 0.75rem; background: color-mix(in srgb, var(--mist) 92%, transparent); backdrop-filter: blur(10px);
+  border-block: 1px solid var(--line);
+}
+.site-header:not(.is-hidden) ~ main .shop-toolbar { top: var(--header-h); transition: top 0.6s var(--ease); }
+.shop-filter-btn { min-height: 2.6rem; padding: 0 1.1rem; }
+.shop-tools { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+.sort .select { min-height: 2.6rem; padding-block: 0.4rem; border-color: var(--line); background: transparent; }
+.grid-toggle { display: flex; border: 1px solid var(--line); }
+.grid-toggle button { display: inline-flex; align-items: center; gap: 0.2rem; height: 2.6rem; padding: 0 0.6rem; color: var(--fg-muted); }
+.grid-toggle button svg { width: 1rem; }
+.grid-toggle button.is-active { color: var(--mist); background: var(--ink); }
+@media (max-width: 640px) { .grid-toggle button:last-child { display: none; } .shop-toolbar { gap: 0.75rem; flex-wrap: wrap; } }
+
+.filters {
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1.5rem 3rem;
+  max-height: 0; overflow: hidden; transition: max-height 0.7s var(--ease), padding 0.7s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.filters.is-open { max-height: 40rem; padding-block: 1.5rem; border-color: var(--line); }
+.filter-group { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-content: start; max-width: 26rem; }
+.filter-group legend { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-muted); margin-bottom: 0.6rem; }
+.chip-colour { gap: 0.45rem; }
+@media (max-width: 960px) { .filters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .filters { grid-template-columns: 1fr; } }
+.active-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; padding-top: 1rem; }
+.active-filters .chip svg { width: 0.85rem; margin-left: 0.3rem; }
+
+.shop-grid { display: grid; gap: 3rem 1.25rem; padding-block: 2rem 2rem; grid-auto-flow: dense; }
+.shop-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.shop-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.shop-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 0.75rem; }
+.shop-grid.cols-4 .pcard-name { font-size: 0.88rem; }
+.shop-cell, .shop-editorial { animation: cell-in 0.8s var(--ease-out) both; animation-delay: calc(min(var(--i), 10) * 50ms); }
+@keyframes cell-in { from { opacity: 0; transform: translateY(2rem); } }
+.shop-grid.cols-3 .shop-cell:nth-child(7n + 2) { margin-top: 4rem; }
+.shop-grid.cols-2 .shop-cell:nth-child(4n + 2) { margin-top: 5rem; }
+.shop-editorial { position: relative; grid-column: span 2; grid-row: span 1; min-height: 28rem; overflow: hidden; display: flex; align-items: flex-end; }
+.shop-grid.cols-2 .shop-editorial { grid-column: span 2; }
+.shop-editorial::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgb(21 31 38 / 0.75)); }
+.shop-ed-copy { position: relative; z-index: 2; padding: 2rem; display: grid; gap: 0.75rem; justify-items: start; }
+.shop-empty { grid-column: 1 / -1; display: grid; gap: 1rem; justify-items: start; padding-block: 4rem; }
+.shop-foot { display: grid; gap: 0.75rem; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .shop-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .shop-grid.cols-3 .shop-cell:nth-child(7n + 2) { margin-top: 0; }
+  .shop-grid.cols-2 .shop-cell:nth-child(4n + 2) { margin-top: 0; }
+  .shop-grid { gap: 2rem 0.75rem; }
+  .shop-editorial { min-height: 22rem; }
+}
